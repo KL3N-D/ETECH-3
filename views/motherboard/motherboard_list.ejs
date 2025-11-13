@@ -1,0 +1,44 @@
+<%- include('../partials/header.ejs') %>
+<link rel="stylesheet" href="/stylesheets/style_list.css" type="text/css">
+<div class="container">
+
+
+  <div class="row" id="container_list-products">
+    <% for (var i=0; i< motherboard_list.length; i++) { %>
+    <div class="col-md-3 mb-3">
+      <div class="card h-100">
+        <% const prod = {name:motherboard_list[i].name, id:motherboard_list[i]._id, price: motherboard_list[i].price, image:motherboard_list[i].image  }%>
+
+        <img style="padding:10px;" src="<%=  typeof motherboard_list[i].toObject().image !== 'undefined' ?
+        motherboard_list[i].image : 'https://via.placeholder.com/300x200' %>" class="card-img-top" alt="<%= motherboard_list[i].name%>">
+        <div class="card-body">
+          <h5 class="card-title"> 
+            <a href="<%= motherboard_list[i].url %>">
+              <%= motherboard_list[i].name.slice(0, 25) + (motherboard_list[i].name.length > 25 ? '...' : '')%>
+            </a> 
+          </h5>
+          <p class="card-text">
+            <% for (var j = 0; j < motherboard_list[i].brand.length; j++) { %>
+            <%= motherboard_list[i].brand[j].name %>
+            <% } %> -
+            <%= motherboard_list[i].chipset %> <br>
+            <span class="badge badge-success badge-pill">
+              <%= "$" + motherboard_list[i].price.toLocaleString() + " ARS"%>
+            </span>
+          </p>
+          
+          <button value="<%= JSON.stringify(prod)%>"  id="btn-cart-add"
+            class="btn btn-primary product-cart">Add Cart</button>
+        </div>
+      </div>
+    </div>
+    <% } %>
+  </div>
+  <% if(motherboard_list.length === 0) { %>
+  <div class="text-center my-5">
+    <h3> There are no motherboards.</h3>
+  </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer.ejs') %>
